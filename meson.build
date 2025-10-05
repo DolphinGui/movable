@@ -7,12 +7,13 @@ project(
 )
 
 dependencies = [
+  dependency('doctest')
 ]
 
 
 test_exe = executable(
   'move_test',
-  'movable_test',
+  'movable_test.cpp',
   dependencies : dependencies,
 )
 test('move_composition', test_exe)
@@ -30,6 +31,7 @@ install_headers('movable.hpp', subdir : 'movable')
 
 pkg_mod = import('pkgconfig')
 pkg_mod.generate(
+  name: 'movable',
   description : 'Move constructors via composition.',
   subdirs : 'movable',
 )
