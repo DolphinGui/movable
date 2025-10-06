@@ -1,3 +1,6 @@
 #include "movable.hpp"
 
-int main(){}
+int main() {
+  mtx::Movable<int> a(12);
+  mtx::Movable<int> b(12);
+}
